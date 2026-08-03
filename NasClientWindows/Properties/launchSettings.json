@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "NasClientWindows (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "NasClientWindows (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

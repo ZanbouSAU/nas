@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="NasClientWindows.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NasClientWindows"
+    xmlns:converters="using:NasClientWindows.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <Color x:Key="AuthGradientStartColor">#D1F0FF</Color>
+                    <Color x:Key="AuthGradientMiddleColor">#F8FBFF</Color>
+                    <Color x:Key="AuthGradientEndColor">#D1FFE6</Color>
+                    <SolidColorBrush x:Key="SecurityBrush">#168A45</SolidColorBrush>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <Color x:Key="AuthGradientStartColor">#08090B</Color>
+                    <Color x:Key="AuthGradientMiddleColor">#261240</Color>
+                    <Color x:Key="AuthGradientEndColor">#053321</Color>
+                    <SolidColorBrush x:Key="SecurityBrush">#56D889</SolidColorBrush>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Default">
+                    <Color x:Key="AuthGradientStartColor">#D1F0FF</Color>
+                    <Color x:Key="AuthGradientMiddleColor">#F8FBFF</Color>
+                    <Color x:Key="AuthGradientEndColor">#D1FFE6</Color>
+                    <SolidColorBrush x:Key="SecurityBrush">#168A45</SolidColorBrush>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <converters:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
+            <SolidColorBrush x:Key="BrandBrush" Color="#3B82F6" />
+            <SolidColorBrush x:Key="BrandBrushSubtle" Color="#263B82F6" />
+            <Style x:Key="CardBorderStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="Padding" Value="20" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
