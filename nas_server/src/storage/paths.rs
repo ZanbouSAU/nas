@@ -60,9 +60,10 @@ impl Storage {
         self.root.join(user_id.hyphenated().to_string())
     }
 
-    /// In-memory lock key used to keep a directory ZIP snapshot stable while allowing unrelated
-    /// file downloads to continue. The path is never created on disk and is outside user roots,
-    /// so it cannot collide with a client-controlled logical file name.
+    /// 内存中的锁键，用于保证目录 ZIP 快照生成期间目录结构保持一致，
+    /// 同时不阻塞其他无关文件的下载操作。
+    /// 此路径仅用于锁管理，不会实际创建磁盘目录；
+    /// 它位于用户存储根路径之外，因此不会与客户端可指定的逻辑文件路径冲突。
     pub fn user_snapshot_lock_key(&self, user_id: Uuid) -> PathBuf {
         self.root
             .join(".nas-snapshot-locks")
@@ -365,7 +366,8 @@ mod tests {
             configured.ensure_no_symlinks_sync(&internal_block, true),
             Err(AppError::NotFound(_))
         ));
-        // Internal storage code may validate the container itself; only descendants are hidden.
+        // 内部存储逻辑允许直接校验该容器本身；
+        // 仅隐藏容器内部的子路径，避免将内部实现细节暴露给外部。
         assert!(
             configured
                 .ensure_no_symlinks(&container, false)
