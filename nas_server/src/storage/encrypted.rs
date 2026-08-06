@@ -1,6 +1,6 @@
-//! AES-256-GCM authenticated block storage.
+//! AES-256-GCM 认证加密块存储。
 //!
-//! A logical file `track.aif` is represented on disk as:
+//! 一个逻辑文件 `track.aif` 在磁盘上的表示形式为：
 //!
 //! ```text
 //! track.aif.dir/
@@ -9,9 +9,10 @@
 //! └── track.aif.block2
 //! ```
 //!
-//! The manifest is authenticated with a separately-derived HMAC key. Every block has a fresh
-//! random 96-bit nonce and is independently authenticated, so HTTP ranges only decrypt the blocks
-//! they overlap and an equal-length binary edit never reuses an AES-GCM nonce.
+//! manifest 文件使用单独派生的 HMAC 密钥进行认证。
+//! 每个数据块都拥有独立生成的随机 96 位 nonce，并且每个块都会单独进行认证。
+//! 因此 HTTP Range 请求只需要解密其覆盖的数据块；
+//! 即使对二进制文件进行相同长度的修改，也不会重复使用 AES-GCM 的 nonce。
 
 use std::{
     io::{Read, Seek, SeekFrom, Write},
@@ -184,8 +185,9 @@ impl Storage {
         Ok(Some(encrypted_file(container, payload)?))
     }
 
-    /// Streams plaintext directly into authenticated encrypted blocks. No plaintext staging file is
-    /// ever written. The destination directory must not exist and is committed by the caller.
+    /// 将明文流直接加密为带认证保护的加密数据块。
+    /// 整个过程中不会创建或写入明文暂存文件。
+    /// 目标目录必须不存在，目录的最终提交操作由调用者负责。
     pub async fn write_encrypted_stream_to_new_directory<R>(
         &self,
         user_id: Uuid,
@@ -217,8 +219,8 @@ impl Storage {
                     "文件超过允许的最大大小".to_owned(),
                 ));
             }
-            // Acquire the bounded crypto slot before duplicating a 4 MiB block. Under heavy
-            // concurrency this keeps waiting requests from retaining an extra plaintext copy.
+            // 在复制 4 MiB 明文块之前先获取有限数量的加密执行许可。
+            // 高并发上传时，这可以防止大量等待任务同时保留额外的明文副本，降低内存占用。
             let permit = self
                 .crypto_slots
                 .clone()
@@ -644,7 +646,7 @@ fn new_manifest_seed(block_size: usize, logical_name: &str) -> AppResult<Manifes
 fn manifest_bytes(payload: &ManifestPayload, manifest_key: &[u8]) -> AppResult<Vec<u8>> {
     let payload_bytes = serde_json::to_vec(payload)
         .map_err(|error| AppError::Internal(anyhow::anyhow!("序列化加密清单失败：{error}")))?;
-    let mut mac = <Hmac<Sha256> as hmac::KeyInit>::new_from_slice(manifest_key)
+    let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(manifest_key)
         .map_err(|_| AppError::Internal(anyhow::anyhow!("清单 HMAC 密钥无效")))?;
     mac.update(&payload_bytes);
     let envelope = ManifestEnvelope {
@@ -669,7 +671,7 @@ fn verify_manifest(
     let expected_mac = STANDARD
         .decode(&envelope.mac_base64)
         .map_err(|_| corrupt("加密文件清单 MAC 无效"))?;
-    let mut mac = <Hmac<Sha256> as hmac::KeyInit>::new_from_slice(keys.manifest_key.as_ref())
+    let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(keys.manifest_key.as_ref())
         .map_err(|_| AppError::Internal(anyhow::anyhow!("清单 HMAC 密钥无效")))?;
     mac.update(&payload_bytes);
     mac.verify_slice(&expected_mac)
