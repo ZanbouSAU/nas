@@ -162,7 +162,7 @@ Gatekeeper。每次应用代码改变后签名哈希也会改变，macOS 可能�
 | 登录突然失效 | Refresh Token 可能已轮换、重放或被“退出所有设备”撤销 |
 | 无传输记录没有居中 | 空状态容器必须获得可用区域的最大宽高，而不是只包裹文字 |
 
-## Git 与发布注意事项
+## 发布注意事项
 
 `DesignAssets/` 保存图标
 原始素材，`Assets.xcassets/AppIcon.appiconset/` 保存生成后的 macOS 多尺寸图标。发布前
