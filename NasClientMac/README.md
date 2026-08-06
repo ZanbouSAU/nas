@@ -56,11 +56,11 @@ NasClientMac/
 当前测试服务器地址是：
 
 ```text
-https://apiv4.lukasau.forum:8443
+https://testapiv4.lukasfkmentt.forum:8443
 ```
 
-当前 TCP 443 由其他服务占用，因此必须保留 `:8443`。需要强制 IPv6 时可使用
-`https://apiv6.lukasau.forum:8443`。
+需要强制 IPv6 时可使用
+`https://testapiv6.lukasfkmentt.forum:8443`。
 
 ## 安全与性能
 
@@ -164,7 +164,6 @@ Gatekeeper。每次应用代码改变后签名哈希也会改变，macOS 可能�
 
 ## Git 与发布注意事项
 
-当前工作分支为 `develop`，远端是外置卷裸仓库
-`/Volumes/__NR_io_uring_enter/Projects/Git/nas-client-mac.git`。`DesignAssets/` 保存图标
+`DesignAssets/` 保存图标
 原始素材，`Assets.xcassets/AppIcon.appiconset/` 保存生成后的 macOS 多尺寸图标。发布前
 应同时检查 `Info.plist`、AppIcon 内容和 Release scheme。
