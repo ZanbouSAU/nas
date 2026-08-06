@@ -36,7 +36,7 @@ WinUI View → MainViewModel → NasApiClient → HttpClient → NasServer
 ## 连接策略
 
 - 默认开发地址：`http://127.0.0.1:6182`；
-- 当前生产测试地址：`https://apiv4.lukasau.forum:8443`；
+- 当前生产测试地址：`https://testapiv4.lukasfkmentt.forum:8443`；
 - 公网域名和公网 IP 必须使用 HTTPS；
 - HTTP 只允许回环、RFC1918 私网、IPv6 链路本地/ULA、`.local` 或无点局域网主机名；
 - 用户信息、查询参数、片段和路径穿越组件在配置阶段即被拒绝；
