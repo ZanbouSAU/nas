@@ -84,8 +84,9 @@ impl std::str::FromStr for SmtpTlsMode {
 
 #[derive(Clone)]
 pub struct StorageConfig {
-    // There is intentionally no plaintext compatibility switch. Since 2.0.1, ordinary files are
-    // outside the logical API namespace; a runtime bypass here would weaken that invariant.
+    // 此处刻意不提供明文兼容模式。
+    // 自 2.0.1 起，普通磁盘文件不再属于对外暴露的逻辑文件系统；
+    // 如果在运行时绕过该限制，将破坏该设计约束。
     pub root: PathBuf,
     pub max_upload_bytes: u64,
     pub max_zip_entries: usize,
