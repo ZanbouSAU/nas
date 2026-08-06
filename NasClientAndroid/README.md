@@ -62,10 +62,10 @@ HTTPS；客户端会拒绝向公网主机发送明文 HTTP。生产环境建议�
 当前测试地址：
 
 ```text
-https://apiv4.lukasau.forum:8443
+https://testapiv4.lukasfkmentt.forum:8443
 ```
 
-需要强制 IPv6 时可使用 `https://apiv6.lukasau.forum:8443`。服务器地址支持 HTTPS
+需要强制 IPv6 时可使用 `https://testapiv6.lukasfkmentt.forum:8443`。服务器地址支持 HTTPS
 域名、`localhost`、回环地址、私有 IPv4、IPv6
 链路本地/ULA，以及 `.local` mDNS 名称。地址中禁止用户名、密码、查询参数、
 URL 片段和控制字符。
@@ -116,7 +116,7 @@ Alias:    nas-client-android
 ```zsh
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
-ANDROID_BUILD_TOOLS="/Volumes/__NR_io_uring_enter/Library/Android/sdk/build-tools/37.0.0"
+ANDROID_BUILD_TOOLS="/Library/Android/sdk/build-tools/37.0.0"
 RELEASE_KEYSTORE="/Users/lukas/Private/AndroidSigning/nas-client-android-release.p12"
 UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
 ALIGNED_APK="app/build/outputs/apk/release/app-release-aligned.apk"
@@ -199,11 +199,3 @@ Compose screen → AppViewModel → ApiClient → NasServer
 | 公网 HTTP 被拒绝 | 这是预期安全策略，改用有效 HTTPS |
 | 登录后立刻失效 | 检查设备时间、Refresh Token 重放和服务器 `JWT_KEY` 是否改变 |
 | Release 没有图标 | 检查 adaptive icon XML 与各 mipmap 密度资源是否一起打包 |
-
-## Git
-
-当前分支为 `main`，远端为：
-
-```text
-/Volumes/__NR_io_uring_enter/Projects/Git/nas-client-android.git
-```
