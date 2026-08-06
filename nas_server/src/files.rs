@@ -175,8 +175,8 @@ async fn list(
                 }
             }
         }
-        // Ordinary files belong to the retired plaintext format. Keep them untouched on disk but
-        // never expose them through the logical API namespace.
+        // 普通磁盘文件属于已弃用的明文存储格式。
+        // 保留其磁盘内容以避免数据丢失，但不会将其映射到逻辑 API 文件空间中。
         if !is_directory && logical_name == name {
             continue;
         }
@@ -459,8 +459,8 @@ async fn move_entry(
         fs::create_dir_all(parent(&destination.full)?).await?;
         fs::rename(source_node.physical_path(), &destination.full).await?;
     } else if let LogicalNode::Encrypted(file) = &source_node {
-        // The manifest stores the original block basename, so a logical rename only needs one
-        // directory rename and never decrypts/re-encrypts large content.
+        // manifest 保存了原始 block 文件的基础名称，因此修改用户可见的逻辑文件名时，
+        // 只需重命名加密容器目录即可，无需解密或重新加密大文件内容。
         commit_encrypted_directory(
             &state.storage,
             user_id,
@@ -1025,7 +1025,7 @@ async fn resolve_download(
     Ok(DownloadTarget { resolved, node })
 }
 
-/// Copy one encrypted container without interpreting its physical block layout.
+/// 复制一个加密文件容器，但不解析或修改其内部物理 block 存储结构。
 async fn copy_physical_directory(
     source: &Path,
     destination: &Path,
@@ -1053,10 +1053,10 @@ async fn copy_physical_directory(
     Ok(())
 }
 
-/// Copy a user-visible directory while preserving the logical storage abstraction.
+/// 在保持逻辑存储抽象一致的前提下，复制用户可见的目录。
 ///
-/// Encrypted files keep their authenticated physical containers. Ordinary files from the retired
-/// plaintext format are deliberately ignored and remain untouched at the source.
+/// 加密文件会直接复制其经过认证的物理容器，不改变内部存储格式。
+/// 已废弃的明文格式文件会被跳过，且不会修改源位置的数据。
 async fn copy_logical_directory(
     storage: &Storage,
     user_id: Uuid,
@@ -1263,11 +1263,11 @@ fn extract_zip_inner(
     })
 }
 
-/// A node that is addressable through the public file API.
+/// 表示一个可通过公共文件 API 定位和访问的逻辑节点。
 ///
-/// Ordinary on-disk files are deliberately absent: retaining them on disk is a data-preservation
-/// policy, not a readable compatibility format. Async and sync lookup must keep identical
-/// precedence rules.
+/// 磁盘上的普通文件会被主动忽略；保留它们仅是为了数据保护策略，
+/// 并不意味着系统支持读取旧明文格式。
+/// 异步查询和同步查询必须遵循相同的节点解析优先级。
 enum LogicalNode {
     Directory { physical: PathBuf },
     Encrypted(EncryptedFile),
@@ -1320,8 +1320,8 @@ async fn locate_logical(
         return Ok(None);
     };
     if metadata.is_dir() {
-        // A valid encrypted container is an implementation detail and can only be addressed by
-        // its logical name without `.dir`.
+        // 有效的加密容器是存储层的内部实现细节；
+        // 对外只能通过去除 `.dir` 后缀后的逻辑文件名进行寻址。
         if resolved.full.join(MANIFEST_NAME).exists() {
             return Err(AppError::NotFound("文件或目录不存在".to_owned()));
         }
